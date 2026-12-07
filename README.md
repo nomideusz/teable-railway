@@ -40,6 +40,8 @@ The stack is three services: Teable, Postgres and Redis.
 
 **Custom domain.** After adding one, set `PUBLIC_ORIGIN` to `https://your-domain` so links and attachments use it.
 
+**Share-link passwords.** Teable allows each visitor 10 wrong passwords on a share link per 15 minutes. To tell visitors apart it needs their real IP, which comes through two proxies on Railway, so the template sets `BACKEND_TRUST_PROXY=2`. If your Teable service has no `BACKEND_TRUST_PROXY` variable (deploys before 7 December 2026), add it yourself; without it, every visitor is counted as one of Railway's proxies, and a run of wrong guesses can lock real visitors out of the link for 15 minutes.
+
 **Email (optional).** Invitations and password resets need SMTP: fill in the `BACKEND_MAIL_*` variables. Railway only allows outbound SMTP on the Pro plan; on other plans use a provider with an HTTPS relay or leave mail off.
 
 **Resources.** Teable runs the app, its plugin server and a built-in code sandbox in one container. In testing it settled at about 1.3 GB of RAM at idle (about 1.6 GB for the whole stack with Postgres and Redis), so use the Hobby plan or above.

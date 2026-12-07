@@ -11,7 +11,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/teableio/teable:release.2026-11-24T05-06-24Z.4043"
+        "image": "ghcr.io/teableio/teable:release.2026-12-03T16-02-08Z.4158"
       },
       "networking": {
         "serviceDomains": {
@@ -32,6 +32,11 @@
         "PUBLIC_ORIGIN": {
           "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
           "description": "Public URL of Teable (links, attachments, sharing) - set it to your custom domain after adding one",
+          "isOptional": false
+        },
+        "BACKEND_TRUST_PROXY": {
+          "defaultValue": "2",
+          "description": "Proxy hops in front of Teable (Railway's edge and its internal proxy), so the share-password guess limit counts each visitor's real IP - leave as is",
           "isOptional": false
         },
         "SECRET_KEY": {
@@ -201,7 +206,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "redis:8.12.0-alpine"
+        "image": "redis:8.12.1-alpine"
       },
       "networking": {
         "serviceDomains": {}
